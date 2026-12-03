@@ -150,7 +150,7 @@ public class DefaultAppBootstrapper implements ApplicationListener<ContextRefres
 
         // Create biaffect-3 app and admin
         App biaffect3 = createApp("biaffect-3", "BiAffect 3", null);
-        biaffect3.setSupportEmail("akash.shinde@avegenhealth.com");
+        biaffect3.setSupportEmail("bridge@avegenhealth.com");
         appService.updateApp(biaffect3, true);
         if (bootstrapUserConfigured) {
             createAccount(biaffect3, admin);
@@ -178,30 +178,6 @@ public class DefaultAppBootstrapper implements ApplicationListener<ContextRefres
                 LOG.info("Created admin user: " + email);
             }
 
-            // Create admin user for biaffect-3 (Akash)
-            String akashEmail = "akash.shinde@avegenhealth.com";
-            LOG.info("Checking for admin user: " + akashEmail);
-            java.util.Optional<Account> akashOpt = adminAccountService.getAccount("biaffect-3", "email:" + akashEmail);
-            if (!akashOpt.isPresent()) {
-                LOG.info("Creating admin user: " + akashEmail);
-                Account akash = Account.create();
-                akash.setEmail(akashEmail);
-                akash.setRoles(Sets.newHashSet(Roles.SUPERADMIN));
-                akash.setPassword("Password123!");
-
-                akash = adminAccountService.createAccount("biaffect-3", akash);
-
-                akash.setStatus(org.sagebionetworks.bridge.models.accounts.AccountStatus.ENABLED);
-                adminAccountService.updateAccount("biaffect-3", akash);
-                LOG.info("Created admin user: " + akashEmail);
-            } else {
-                Account akash = akashOpt.get();
-                if (!akash.getRoles().contains(Roles.SUPERADMIN)) {
-                    LOG.info("Updating roles for user: " + akashEmail);
-                    akash.setRoles(Sets.newHashSet(Roles.SUPERADMIN));
-                    adminAccountService.updateAccount("biaffect-3", akash);
-                }
-            }
         } catch (EntityNotFoundException e) {
             System.out.println("DefaultAppBootstrapper: EntityNotFoundException caught: " + e.getMessage());
             e.printStackTrace();
@@ -254,9 +230,9 @@ public class DefaultAppBootstrapper implements ApplicationListener<ContextRefres
         App app = App.create();
         app.setReauthenticationEnabled(false);
         app.setSponsorName("Sage Bionetworks");
-        app.setConsentNotificationEmail("akash.shinde@avegenhealth.com");
-        app.setTechnicalEmail("akash.shinde@avegenhealth.com");
-        app.setSupportEmail("akash.shinde@avegenhealth.com");
+        app.setConsentNotificationEmail("bridge@avegenhealth.com");
+        app.setTechnicalEmail("bridge@avegenhealth.com");
+        app.setSupportEmail("bridge@avegenhealth.com");
         app.setPasswordPolicy(new PasswordPolicy(2, false, false, false, false));
         app.setEmailVerificationEnabled(true);
         app.setVerifyChannelOnSignInEnabled(true);
