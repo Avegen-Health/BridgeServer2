@@ -558,14 +558,14 @@ public class TestUtils {
         app.setIdentifier(id);
         app.setMinAgeOfConsent(18);
         app.setSponsorName("The Council on Test Studies");
-        app.setConsentNotificationEmail("akash.shinde@avegenhealth.com");
+        app.setConsentNotificationEmail("support@example.org");
         app.setConsentNotificationEmailVerified(true);
         app.setSynapseDataAccessTeamId(1234L);
         app.setSynapseProjectId("test-synapse-project-id");
-        app.setTechnicalEmail("akash.shinde@avegenhealth.com");
+        app.setTechnicalEmail("support@example.org");
         app.setUploadValidationStrictness(UploadValidationStrictness.REPORT);
         app.setUsesCustomExportSchedule(true);
-        app.setSupportEmail("akash.shinde@avegenhealth.com");
+        app.setSupportEmail("support@example.org");
         app.setUserProfileAttributes(Sets.newHashSet("a", "b"));
         app.setTaskIdentifiers(Sets.newHashSet("task1", "task2"));
         app.setActivityEventKeys(Sets.newHashSet("event1", "event2"));
