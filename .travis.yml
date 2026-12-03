@@ -53,6 +53,10 @@ before_deploy:
   - cp ebextensions/waf.config /tmp/eb-bundle/.ebextensions/
   - cp ebextensions/logrotate.config /tmp/eb-bundle/.ebextensions/
   - cp ebextensions/tomcat-log-cleanup.config /tmp/eb-bundle/.ebextensions/
+  # Drops the two journal lines that print every EB env property VALUE (DB password, bootstrap admin password,
+  # health-code key, Synapse tokens, New Relic key) into /var/log/messages -> CloudWatch. Fail-safe: ignoreErrors,
+  # and it removes its own rule if rsyslog will not validate/restart with it. See the file header.
+  - cp ebextensions/rsyslog-drop-env-secrets.config /tmp/eb-bundle/.ebextensions/
   - cd /tmp/eb-bundle && zip -r "$TRAVIS_BUILD_DIR/eb-bundle.zip" . && cd -
   # Fail loudly if the bundle is ever assembled wrong. Packaging breakages of this
   # class deploy green and only surface at runtime, because EB reports an environment
@@ -60,6 +64,7 @@ before_deploy:
   # the '.' stays a literal and the match is against the unzip listing's path column.
   - 'unzip -l "$TRAVIS_BUILD_DIR/eb-bundle.zip" | grep -qF " ROOT.war" || { echo "BUNDLE ERROR - ROOT.war missing"; exit 1; }'
   - 'unzip -l "$TRAVIS_BUILD_DIR/eb-bundle.zip" | grep -qF " .ebextensions/waf.config" || { echo "BUNDLE ERROR - waf.config missing; deploying without it DELETES the WAFv2 WebACL from this internet-facing environment"; exit 1; }'
+  - 'unzip -l "$TRAVIS_BUILD_DIR/eb-bundle.zip" | grep -qF " .ebextensions/rsyslog-drop-env-secrets.config" || { echo "BUNDLE ERROR - rsyslog-drop-env-secrets.config missing (EB env secrets would be logged to CloudWatch)"; exit 1; }'
   - 'unzip -l "$TRAVIS_BUILD_DIR/eb-bundle.zip" | grep -qF " .platform/hooks/postdeploy/99_cloudwatch_tomcat.sh" || { echo "BUNDLE ERROR - .platform postdeploy hook missing"; exit 1; }'
   # Guard the deferral above: a future blanket "cp -r ebextensions" would silently re-arm the
   # two configs that can fail a deploy. Re-adding them should be a deliberate change that also
